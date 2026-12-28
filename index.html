@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Motors | Premium Car Showroom</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<header class="glass" id="header">
+  <a class="logo" href="#home">Apex Motors</a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav"><a href="#inventory">Inventory</a><a href="#finance">Finance</a><a href="#why">Why us</a><a href="#booking">Test drive</a></nav>
+</header>
+<main>
+<section id="home" class="hero">
+  <div class="reveal">
+    <h1>Drive what moves you.</h1>
+    <p>Hand-picked performance, luxury and electric cars, inspected and ready to drive.</p>
+    <a class="btn" href="#inventory">Explore inventory</a>
+    <a class="btn ghost" href="#booking">Book a test drive</a>
+  </div>
+  <div class="stage reveal" id="stage"></div>
+</section>
+
+<div class="stats glass reveal">
+  <p><b data-count="120">0</b>Cars delivered</p>
+  <p><b data-count="150">0</b>Inspection points</p>
+  <p><b data-count="12">0</b>Months warranty</p>
+</div>
+
+<section id="inventory">
+  <h2 class="reveal">Inventory</h2>
+  <div class="tools reveal">
+    <div id="filters"></div>
+    <input id="search" type="search" placeholder="Search model" aria-label="Search model">
+    <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p id="empty" hidden>No cars match. Try another search.</p>
+</section>
+
+<section id="finance">
+  <h2 class="reveal">Plan your payments</h2>
+  <div class="glass panel reveal">
+    <label>Car<select id="carSelect"></select></label>
+    <label>Down payment: <b id="downOut"></b><input id="down" type="range" min="20" max="70" value="30"></label>
+    <label>Term: <b id="termOut"></b><input id="term" type="range" min="12" max="60" step="12" value="36"></label>
+    <p class="result">Estimated monthly <strong id="monthly"></strong></p>
+    <small>Illustration only, using a flat 18% yearly rate.</small>
+  </div>
+</section>
+
+<section id="why">
+  <h2 class="reveal">Why Apex</h2>
+  <div class="grid">
+    <article class="glass box reveal"><h3>Inspected</h3><p>Every car passes a detailed mechanical and body check.</p></article>
+    <article class="glass box reveal"><h3>Clear pricing</h3><p>The price you see is the price we discuss.</p></article>
+    <article class="glass box reveal"><h3>After-sales care</h3><p>Service booking and warranty support in one place.</p></article>
+  </div>
+</section>
+
+<section id="booking">
+  <h2 class="reveal">Book a test drive</h2>
+  <form class="glass panel reveal" id="form">
+    <label>Full name<input name="name" required></label>
+    <label>Phone<input name="phone" type="tel" pattern="[0-9+ \-]{10,15}" required></label>
+    <label>Preferred date<input name="date" id="date" type="date" required></label>
+    <button class="btn">Request test drive</button>
+  </form>
+</section>
+</main>
+<footer>Apex Motors. Demo showroom made as a student project. Prices and specs are sample figures.</footer>
+<dialog id="modal" class="glass"><div id="modalBody"></div><button class="btn ghost" id="close">Close</button></dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
